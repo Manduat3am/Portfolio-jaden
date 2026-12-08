@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Jaden Fang</title>
+    </head>
+</head> 
+<body>
+   <h1> <em> Jaden Fang  </em></h1>
+    <p> </p>
+    <h2>  </h2>
+    <p></p>
+    <img src="images/play.jpeg">
+    <a href="readingresponse.html">reading response</a>
+  <p id="dialogue">
+    "PLAY
+    <a href="#" onclick="nextLine(); return false;">GAME</a>."
+</p>
+
+<script>
+let chosenPath = null;
+let receiptChoice = null;
+let prestonChoice = null;
+
+function showStory(content) {
+    document.getElementById("dialogue").innerHTML = content;
+}
+
+// START GAME
+function nextLine() {
+    showStory(`
+        The setting is an ordinary college campus. Very big and spacious,
+        almost half the size of Central Park. It is a prestigious and
+        well-known school.
+
+        <br><br>
+        <strong>CHARACTERS</strong>
+        <br><br>
+
+        <strong>Kyle:</strong> 6'2, brown hair, extroverted, and a social
+        butterfly. He is the complete opposite of Preston and is part
+        of the chess club.
+
+        <br><br>
+
+        <strong>Preston:</strong> 5'11, black hair, ambivert, wears glasses,
+        and has a cool, nonchalant attitude. He is on the track team.
+
+        <br><br>
+
+        <strong>You:</strong> The third member of the friend group.
+
+        <br><br>
+
+        <a href="#" onclick="nextLine2(); return false;">NEXT</a>
+    `);
+}
+
+// STORY INTRODUCTION
+function nextLine2() {
+    showStory(`
+        Your friends have been acting weird lately.
+
+        <br><br>
+        David, a friend of the three of you since freshman year,
+        was found dead on October 29, right before the college's
+        annual Halloween party.
+
+        <br><br>
+        His hand was tied up, and there were several Halloween
+        stickers found at the crime scene.
+
+        <br><br>
+        You begin to suspect that both Kyle and Preston match
+        the description of the killer.
+
+        <br><br>
+        You decide to look for clues, follow them around, and
+        figure out what they have been hiding.
+
+        <br><br>
+        What will you do?
+
+        <br><br>
+        <button onclick="nextline3()">OPTION 1: Follow Kyle</button>
+        <button onclick="nextline4()">OPTION 2: Follow Preston</button>
+        <button onclick="nextline5()">OPTION 3: Follow neither</button>
+    `);
+}
+
+// OPTION 1: FOLLOW KYLE
+function nextline3() {
+    chosenPath = "kyle";
+
+    showStory(`
+        You decide to follow Kyle around.
+
+        <br><br>
+        One day, you follow him back to his house. While he is
+        away, you decide to dig through his trash.
+
+        <br><br>
+        You discover a receipt from one of his recent purchases.
+
+        <br><br>
+        <strong>RECEIPT:</strong>
+        <br>
+        - 10-inch rope
+        <br>
+        - Chlorine
+        <br>
+        - Gloves
+        <br>
+        - Halloween stickers
+
+        <br><br>
+        The items seem suspiciously similar to the evidence
+        found at David's crime scene.
+
+        <br><br>
+        What will you do with the receipt?
+
+        <br><br>
+        <button onclick="kyleEnding1()">OPTION 1: Leave the receipt</button>
+        <button onclick="kyleEnding2()">OPTION 2: Take it to the detective</button>
+    `);
+}
+
+// KYLE PATH: ENDING 1
+function kyleEnding1() {
+    receiptChoice = "ignore";
+
+    showStory(`
+        You decide to leave the receipt where it is.
+
+        <br><br>
+        Maybe it is just a coincidence. You convince yourself
+        that Kyle could never do something like that.
+
+        <br><br>
+        Unfortunately, you were wrong.
+
+        <br><br>
+        Kyle goes on to kill two more people.
+
+        <br><br>
+        <strong>[STORY END]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// KYLE PATH: ENDING 2
+function kyleEnding2() {
+    receiptChoice = "detective";
+
+    showStory(`
+        You decide to bring the receipt to the detective
+        working on David's murder case.
+
+        <br><br>
+        After examining the receipt, the detective realizes
+        that it could be an important piece of evidence.
+
+        <br><br>
+        They begin collaborating with you and share other
+        clues they have discovered about the crime and the killer.
+
+        <br><br>
+        Eventually, the evidence leads them straight to Kyle.
+
+        <br><br>
+        Kyle is caught before he can hurt anyone else.
+
+        <br><br>
+        <strong>[STORY END: KYLE HAS BEEN CAUGHT]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// OPTION 2: FOLLOW PRESTON
+function nextline4() {
+    chosenPath = "preston";
+
+    showStory(`
+        You decide to follow Preston around.
+
+        <br><br>
+        After a while, Preston notices that you have been
+        following him everywhere.
+
+        <br><br>
+        He approaches you and confronts you.
+
+        <br><br>
+        "Why have you been following me around?"
+
+        <br><br>
+        What will you do?
+
+        <br><br>
+        <button onclick="prestonEnding1()">OPTION 1: Tell him the truth</button>
+        <button onclick="prestonChoice2()">OPTION 2: Laugh it off</button>
+    `);
+}
+
+// PRESTON PATH: ENDING 1
+function prestonEnding1() {
+    prestonChoice = "truth";
+
+    showStory(`
+        You decide to tell Preston everything.
+
+        <br><br>
+        You explain your suspicions about Kyle and the
+        evidence you have been trying to find.
+
+        <br><br>
+        Preston listens quietly.
+
+        <br><br>
+        But instead of helping you, he tells Kyle everything
+        you said.
+
+        <br><br>
+        Before you can do anything about it, you become
+        their next victim.
+
+        <br><br>
+        <strong>[STORY END: YOU DIED]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// PRESTON PATH: OPTION 2
+function prestonChoice2() {
+    prestonChoice = "laugh";
+
+    showStory(`
+        You decide to laugh it off and pretend that nothing
+        is going on.
+
+        <br><br>
+        Preston simply shrugs and walks away.
+
+        <br><br>
+        You are not convinced, however.
+
+        <br><br>
+        What will you do next?
+
+        <br><br>
+        <button onclick="prestonContinue()">OPTION 1: Continue following him</button>
+        <button onclick="prestonStop()">OPTION 2: Stop following him</button>
+    `);
+}
+
+// PRESTON PATH: CONTINUE FOLLOWING
+function prestonContinue() {
+    showStory(`
+        You continue following Preston.
+
+        <br><br>
+        Eventually, you find his journal in the dorm room.
+
+        <br><br>
+        As you flip through the pages, you discover something
+        horrifying.
+
+        <br><br>
+        The journal contains plans involving Kyle. Together,
+        they have been plotting how to kill your classmates
+        and have even listed the people they plan to target next.
+
+        <br><br>
+        You now have proof that both of your friends are involved.
+
+        <br><br>
+        What will you do?
+
+        <br><br>
+        <button onclick="prestonEnding2()">OPTION 1: Turn the journal over to the police</button>
+        <button onclick="prestonEnding3()">OPTION 2: Investigate by yourself</button>
+    `);
+}
+
+// PRESTON PATH: POLICE ENDING
+function prestonEnding2() {
+    showStory(`
+        You decide that this is too dangerous to handle alone.
+
+        <br><br>
+        You take the journal to the police and let them
+        investigate the situation.
+
+        <br><br>
+        After reviewing the evidence, the police arrest both
+        Kyle and Preston.
+
+        <br><br>
+        You finally get justice for David.
+
+        <br><br>
+        <strong>[STORY END: BOTH KYLE AND PRESTON ARE CAUGHT]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// PRESTON PATH: INVESTIGATE ALONE ENDING
+function prestonEnding3() {
+    showStory(`
+        You decide to investigate the situation by yourself.
+
+        <br><br>
+        You want to uncover everything before going to the police.
+
+        <br><br>
+        But you have underestimated how much Kyle and Preston
+        already know about your investigation.
+
+        <br><br>
+        They discover what you have been doing.
+
+        <br><br>
+        You become their next victim.
+
+        <br><br>
+        <strong>[STORY END: YOU DIED]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// PRESTON PATH: STOP FOLLOWING ENDING
+function prestonStop() {
+    showStory(`
+        You decide that it is better to leave Preston alone.
+
+        <br><br>
+        Maybe you were just overthinking everything.
+
+        <br><br>
+        You stop following him and return to your normal
+        college life.
+
+        <br><br>
+        <strong>[STORY END]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// OPTION 3: FOLLOW NEITHER
+function nextline5() {
+    chosenPath = "neither";
+
+    showStory(`
+        A crime is not going to stop you from staying together.
+
+        <br><br>
+        You decide not to investigate either of your friends.
+
+        <br><br>
+        After all, your friendship means more than your suspicions.
+
+        <br><br>
+        Everything goes back to normal... or so you think.
+
+        <br><br>
+        <strong>[STORY END]</strong>
+
+        <br><br>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    `);
+}
+
+// RESTART GAME
+function restartGame() {
+    chosenPath = null;
+    receiptChoice = null;
+    prestonChoice = null;
+
+    showStory(`
+        "PLAY
+        <a href="#" onclick="nextLine(); return false;">GAME</a>."
+    `);
+}
+
+</script>
+
+</a>
+</body>
+</html>
